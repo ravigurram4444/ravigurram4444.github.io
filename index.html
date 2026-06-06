@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Ravikumar Gurram | Senior Generative AI Engineer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --bg:#050816;
+  --card:#111827;
+  --text:#ffffff;
+  --text-secondary:#94a3b8;
+  --primary:#7c5cff;
+  --secondary:#35d0ff;
+  --border:rgba(255,255,255,.1);
+}
+
+body.light-mode{
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --text-secondary:#475569;
+  --border:#e2e8f0;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+#particles{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  background:var(--bg);
+}
+
+.container{
+  width:90%;
+  max-width:1300px;
+  margin:auto;
+}
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  backdrop-filter:blur(18px);
+  background:rgba(5,8,22,.72);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.navbar{
+  height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.2px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.2px;
+  color:var(--secondary);
+}
+
+.logo span{
+  color:var(--secondary);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  position:relative;
+  color:var(--text);
+  text-decoration:none;
+  font-size:15px;
+  font-weight:600;
+  opacity:.9;
+  transition:color .18s ease, transform .18s ease, opacity .18s ease;
+}
+
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-4px;
+  width:100%;
+  height:2px;
+  background:var(--secondary);
+  transform:translateX(-50%) scaleX(0);
+  transform-origin:center;
+  transition:transform .3s ease;
+}
+
+.nav-links a:hover{
+  color:var(--secondary);
+  opacity:1;
+  transform:translateY(-2px);
+}
+
+.nav-links a:hover::after{
+  transform:translateX(-50%) scaleX(1);
+}
+
+.nav-links a:active{
+  transform:translateY(0) scale(0.98);
+}
+
+
+.hero{
+    min-height:85vh;
+    display:flex;
+    align-items:flex-start;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:48px;
+  align-items:flex-start;
+}
+
+.hero-badge{
+  display:inline-block;
+  padding:10px 24px;
+  border-radius:50px;
+  background:rgba(124,92,255,.18);
+  color:#bcaeff;
+  margin-bottom:24px;
+  font-size:15px;
+}
+
+
+.hero h1{
+    font-size:38px;
+    font-weight:800;
+    line-height:1.08;
+    letter-spacing:-0.8px;
+    margin-bottom:12px;
+    max-width:780px;
+}
+
+.hero-name{
+  display:block;
+  color:var(--secondary);
+}
+
+.hero-sub{
+  display:block;
+  color:var(--text);
+  font-weight:800;
+}
+
+.hero p{
+    font-size:17px;
+    line-height:1.75;
+    max-width:660px;
+    color:var(--text-secondary);
+}
+
+.ai-console{
+  background:rgba(17,24,39,.88);
+  border:1px solid var(--border);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
+}
+
+.console-header{
+  padding:18px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  gap:10px;
+}
+
+.console-header span{
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--primary);
+}
+
+.console-body{
+  padding:35px;
+}
+
+.console-line{
+  margin-bottom:24px;
+  color:#7fffd4;
+  font-family:monospace;
+  font-size:18px;
+}
+
+section{
+  padding:70px 0;
+}
+
+.section-title{
+    font-size:42px;
+    font-weight:800;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.section-subtitle{
+    max-width:none;
+    width:100%;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.about-box{
+  background:rgba(17,24,39,.82);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:45px;
+  line-height:1.75;
+  font-size:16px;
+  color:var(--text-secondary);
+}
+
+.about-box p{
+  margin:0 0 20px;
+}
+
+.about-box p:last-child{
+  margin-bottom:0;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  margin-top:45px;
+}
+
+.stat-card{
+  background:rgba(17,24,39,.82);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:30px;
+  text-align:center;
+}
+
+.stat-card h3{
+  font-size:42px;
+  color:var(--secondary);
+}
+
+.stat-card p{
+  color:var(--text-secondary);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+/* New Skills layout: three separate blocks */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.skills-block{
+  background:rgba(17,24,39,.86);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  min-height:240px;
+}
+
+.skills-block h3{
+  margin:0;
+  font-size:18px;
+  text-align:left;
+}
+
+.block-sub{
+  color:var(--text-secondary);
+  font-size:13px;
+  margin:0;
+  line-height:1.6;
+  text-align:left;
+}
+
+.skill-bubbles{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  align-items:center;
+}
+
+.bubble{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(124,92,255,.12);
+  color:#cfc7ff;
+  font-weight:600;
+  font-size:13px;
+  box-shadow:0 6px 18px rgba(124,92,255,0.06);
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+  cursor:default;
+}
+
+.bubble{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(124,92,255,.12);
+  color:#cfc7ff;
+  font-weight:600;
+  font-size:13px;
+  box-shadow:0 6px 18px rgba(124,92,255,0.06);
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, text-shadow .22s ease;
+  cursor:default;
+  transform:scale(0);
+  animation:pop .36s cubic-bezier(.2,.9,.2,1) both;
+}
+.bubble:nth-child(1){animation-delay:0.05s}
+.bubble:nth-child(2){animation-delay:0.12s}
+.bubble:nth-child(3){animation-delay:0.19s}
+.bubble:nth-child(4){animation-delay:0.26s}
+.bubble:nth-child(5){animation-delay:0.33s}
+.bubble:nth-child(6){animation-delay:0.40s}
+.bubble:nth-child(7){animation-delay:0.47s}
+
+.bubble:hover{
+  transform:translateY(-6px) scale(1.08);
+  box-shadow:0 0 28px rgba(124,92,255,0.32);
+  background:rgba(124,92,255,.24);
+  color:#ffffff;
+  text-shadow:0 0 12px rgba(255,255,255,0.22);
+}
+
+@keyframes pop{
+  from{transform:scale(0.55); opacity:0}
+  to{transform:scale(1); opacity:1}
+}
+
+/* Ensure contact subtitle is centered */
+#contact .section-subtitle{ text-align:center !important; }
+
+@media(max-width:992px){
+  .skills-grid{grid-template-columns:1fr;}
+  .skills-block{grid-template-columns:1fr;}
+}
+
+.card{
+  background:rgba(17,24,39,.86);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:30px;
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--primary);
+}
+
+.card i{
+  font-size:32px;
+  color:var(--secondary);
+  margin-bottom:20px;
+}
+
+.card h3{
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.card p{
+  color:var(--text-secondary);
+  line-height:1.7;
+}
+
+.project-card{
+  background:rgba(17,24,39,.9);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:28px 30px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease;
+}
+
+.project-card.featured{
+  background:rgba(28,34,60,.96);
+  border-color:rgba(124,92,255,.45);
+  box-shadow:0 28px 82px rgba(124,92,255,0.2);
+}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  margin-top:26px;
+}
+
+.project-card:hover{transform:translateY(-8px) scale(1.01); box-shadow:0 20px 44px rgba(0,0,0,0.38); border-color:var(--primary);}
+.project-tag{
+  color:#bcaeff;
+  margin-bottom:12px;
+  font-weight:700;
+}
+.project-card h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+.project-tagline{
+  color:#8fd3ff;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+.project-card p{
+  font-size:14px;
+  color:var(--text-secondary);
+  line-height:1.7;
+  margin-bottom:0;
+}
+.project-detail{color:#94a3b8; font-size:13px; line-height:1.7; margin-bottom:0;}
+.project-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:24px;
+}
+.project-badges{display:flex; flex-wrap:wrap; gap:12px 18px; justify-content:flex-start; margin-top:0; margin-bottom:20px;}
+.project-badges span{display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:999px; background:rgba(124,92,255,.12); color:#cfc7ff; font-weight:600; font-size:13px; box-shadow:0 6px 18px rgba(124,92,255,0.06); transition:transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, text-shadow .22s ease; cursor:default; transform:scale(0); animation:pop .36s cubic-bezier(.2,.9,.2,1) both;}
+.project-badges span:hover{transform:translateY(-6px) scale(1.08); box-shadow:0 22px 46px rgba(124,92,255,0.28); background:rgba(124,92,255,.26); color:#ffffff; text-shadow:0 0 12px rgba(255,255,255,0.18);}
+.project-badges span:nth-child(1){animation-delay:0.08s}
+.project-badges span:nth-child(2){animation-delay:0.14s}
+.project-badges span:nth-child(3){animation-delay:0.20s}
+.project-badges span:nth-child(4){animation-delay:0.26s}
+.project-badges span:nth-child(5){animation-delay:0.32s}
+.project-badges span:nth-child(6){animation-delay:0.38s}
+.project-card a{display:inline-flex; align-items:center; justify-content:center; width:max-content; padding:12px 20px; border-radius:999px; color:var(--text); background:rgba(124,92,255,.18); text-decoration:none; font-weight:700; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;}
+.project-card a:hover{transform:translateY(-6px) scale(1.06); box-shadow:0 22px 46px rgba(124,92,255,0.22); background:rgba(124,92,255,.30);}
+
+#projects .section-title{
+  font-size:34px;
+  text-align:left;
+  margin-bottom:12px;
+}
+
+#projects .section-subtitle{
+  max-width:760px;
+  margin:0 0 20px;
+  text-align:left;
+  white-space:normal;
+}
+
+@media(max-width:1080px){
+  .project-card{flex-direction:column;}
+  .project-actions{align-items:flex-start;}
+  .project-badges{justify-content:flex-start;}
+}
+
+@media(max-width:768px){
+  #projects .section-title{font-size:30px;}
+}
+
+
+.timeline{
+  position:relative;
+  max-width:1000px;
+  margin:auto;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:25px;
+  top:0;
+  width:3px;
+  height:100%;
+  background:linear-gradient(var(--primary),var(--secondary));
+}
+
+.timeline-item{
+  position:relative;
+  padding-left:80px;
+  margin-bottom:50px;
+}
+
+.timeline-dot{
+  position:absolute;
+  left:14px;
+  top:10px;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--primary);
+  border:4px solid rgba(124,92,255,.3);
+}
+
+.timeline-content{
+  background:rgba(17,24,39,.88);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  width:92%;
+  transition:.3s;
+}
+
+.timeline-content:hover{
+  transform:translateY(-5px);
+  border-color:var(--primary);
+}
+
+.timeline-content h3{
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.timeline-content h4{
+  color:var(--secondary);
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:12px;
+}
+
+.exp-date{
+    color:#7dd3fc;
+    font-size:14px;
+    font-weight:500;
+}
+
+
+.timeline-content p{
+  color:var(--text-secondary);
+  line-height:1.8;
+}
+
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+
+.contact-card{
+  background:rgba(17,24,39,.88);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:35px;
+  text-align:center;
+  transition:.3s;
+  text-decoration:none;
+  color:white;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.contact-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--primary);
+}
+
+.contact-card i{
+  font-size:36px;
+  color:var(--secondary);
+  margin-bottom:18px;
+}
+
+.contact-card h3{
+  margin-bottom:12px;
+}
+
+.contact-card a{
+  color:var(--text-secondary);
+  text-decoration:none;
+  word-break:break-word;
+}
+
+#contact{
+  padding:45px 0 25px;
+}
+
+#contact .section-title{
+  margin-bottom:8px;
+}
+
+#contact .section-subtitle{
+  max-width:760px;
+  margin-bottom:22px;
+}
+
+.contact-grid{
+  gap:18px;
+}
+
+footer{
+  margin-top:50px;
+  padding:35px 0;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+
+footer h3{
+  margin-bottom:10px;
+}
+
+footer p{
+  color:var(--text-secondary);
+}
+
+.footer-copy{
+  margin-top:20px;
+  font-size:14px;
+}
+
+.role-showcase{
+  background:rgba(17,24,39,.88);
+  border:1px solid var(--border);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.38);
+  margin-top:18px;
+}
+
+.role-selector{
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.role-card{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  text-align:center;
+  padding:18px 16px;
+  border-radius:18px;
+  min-height:74px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.3s;
+  font-weight:700;
+}
+
+.role-card:hover,
+.role-card.active{
+  border-color:var(--primary);
+  background:rgba(124,92,255,.18);
+  transform:translateY(-2px);
+}
+
+.role-card i{
+  font-size:20px;
+  color:var(--secondary);
+}
+
+.role-card span{
+  font-size:16px;
+  line-height:1.3;
+}
+
+/* Experience Section Compact */
+
+#experience{
+    padding:35px 0 !important;
+}
+
+.timeline-item{
+    margin-bottom:16px !important;
+}
+
+.timeline-content{
+    padding:18px 22px !important;
+}
+
+.timeline-content h3{
+    font-size:22px !important;
+}
+
+.timeline-content h4{
+    font-size:18px !important;
+}
+
+.timeline-content p{
+    font-size:16px !important;
+    line-height:1.5;
+}
+
+.timeline-date{
+    font-size:15px !important;
+}
+
+.section-subtitle{
+    margin-bottom:16px !important;
+}
+
+/* Better Experience section view when clicking navbar */
+
+#experience{
+  scroll-margin-top:80px;
+  padding-top:30px !important;
+}
+
+#experience .section-title{
+  font-size:42px !important;
+  text-align:left !important;
+  margin-bottom:18px !important;
+}
+
+#experience .section-subtitle{
+  text-align:left !important;
+  max-width:1000px !important;
+  margin:0 0 28px 0 !important;
+  font-size:18px !important;
+  line-height:1.5 !important;
+}
+
+#experience .timeline{
+  max-width:1150px !important;
+  margin:0 auto !important;
+}
+
+#experience .timeline-item{
+  margin-bottom:22px !important;
+}
+
+#experience .timeline-content{
+  padding:22px 26px !important;
+}
+
+section{
+  scroll-margin-top:85px;
+}
+
+/* Compact Desktop Experience Layout */
+
+#experience{
+  padding:45px 0 !important;
+  scroll-margin-top:75px;
+}
+
+#experience .container{
+  max-width:1250px;
+}
+
+#experience .section-title{
+  font-size:34px !important;
+  line-height:1.1 !important;
+  text-align:left !important;
+  margin-bottom:18px !important;
+}
+
+#experience .section-subtitle{
+  font-size:15px !important;
+  line-height:1.5 !important;
+  text-align:left !important;
+  max-width:900px !important;
+  margin:0 0 38px 0 !important;
+}
+
+.timeline{
+  max-width:1000px !important;
+}
+
+.timeline::before{
+  left:22px !important;
+  width:2px !important;
+}
+
+.timeline-item{
+  padding-left:65px !important;
+  margin-bottom:24px !important;
+}
+
+.timeline-dot{
+  left:11px !important;
+  width:22px !important;
+  height:22px !important;
+}
+
+.timeline-content{
+  padding:22px 26px !important;
+  border-radius:18px !important;
+}
+
+.timeline-content h3{
+  font-size:20px !important;
+  line-height:1.2 !important;
+  margin-bottom:8px !important;
+}
+
+.timeline-content h4{
+  font-size:16px !important;
+  margin-bottom:8px !important;
+}
+
+.timeline-date{
+  font-size:14px !important;
+  margin-bottom:12px !important;
+}
+
+.timeline-content p{
+  font-size:14px !important;
+  line-height:1.55 !important;
+}
+
+@media(max-width:992px){
+  .hero-grid,
+  .grid,
+  .stats-grid,
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+ .hero h1{
+    font-size:60px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.nav-links a{
+    font-size:16px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">
+  Ravikumar <span>Gurram</span>
+</div>
+
+    <nav class="nav-links">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="page-inner">
+
+<section id="home" class="hero">
+      <div class="container hero-grid">
+
+    <div>
+      <span class="hero-badge">Senior Generative AI Engineer</span>
+
+      <h1>
+        <span class="hero-name">Hi, I'm Ravikumar Gurram.</span>
+        <span class="hero-sub">I design production-ready GenAI systems, scalable data platforms, and Python automation.</span>
+      </h1>
+
+      <p>
+         Senior Generative AI Engineer with nearly 10 years of experience delivering
+         production-ready generative AI, data integration, and scalable Python platforms
+         across finance, healthcare, retail, and telecom.
+      </p>
+
+      <!--
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/ravigurram4444" class="btn btn-secondary" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/gurram-ravi-kumar" class="btn btn-secondary" target="_blank">LinkedIn</a>
+      </div> -->
+    </div>
+
+    <div>
+      <div class="role-showcase">
+
+<div class="role-selector">
+
+  <div class="role-card">
+    <i class="fa-solid fa-brain"></i>
+    <span>Generative AI Engineer</span>
+  </div>
+
+  <div class="role-card">
+    <i class="fa-solid fa-database"></i>
+    <span>Data Engineer</span>
+  </div>
+
+  <div class="role-card">
+    <i class="fa-brands fa-python"></i>
+    <span>Python Developer</span>
+  </div>
+
+</div>
+
+  </div>
+
+</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+      <p>I am a Senior Generative AI/ML, Data Engineer and Python Developer with around 10 years of experience designing and deploying end-to-end scalable AI, ML, and data platforms across finance, healthcare, retail, and telecom domains. I specialize in Large Language Models, Retrieval-Augmented Generation, Agentic AI workflows, vector search, MLOps, LLMOps, FastAPI microservices, and cloud-native AI systems across AWS, Azure, and GCP.</p>
+      
+      <p>My focus is on translating complex business requirements into production-ready AI solutions that drive measurable impact. I architect end-to-end systems, mentor engineering teams, and bridge the gap between research innovations and real-world deployment challenges.</p>
+    </div>
+
+    
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Core Expertise</h2>
+    
+
+    <div class="skills-grid">
+      <div class="skills-block">
+        <h3>Gen AI, RAG & Vector Search</h3>
+        <p class="block-sub">LLMs, agentic workflows, retrieval, and embeddings.</p>
+        <div class="skill-bubbles">
+          <span class="bubble">GPT-4</span>
+          <span class="bubble">Prompting</span>
+          <span class="bubble">Fine-tuning</span>
+          <span class="bubble">RAG</span>
+          <span class="bubble">FAISS</span>
+          <span class="bubble">ChromaDB</span>
+          <span class="bubble">Agentic AI</span>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <h3>Data Engineering & Python</h3>
+        <p class="block-sub">ETL, streaming, data platforms, and Python tooling.</p>
+        <div class="skill-bubbles">
+          <span class="bubble">Python</span>
+          <span class="bubble">SQL</span>
+          <span class="bubble">PySpark</span>
+          <span class="bubble">Kafka</span>
+          <span class="bubble">Data Pipelines</span>
+          <span class="bubble">Testing</span>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <h3>Cloud & Backend</h3>
+        <p class="block-sub">Cloud AI, microservices, MLOps, and containerization.</p>
+        <div class="skill-bubbles">
+          <span class="bubble">AWS</span>
+          <span class="bubble">GCP</span>
+          <span class="bubble">Docker</span>
+          <span class="bubble">Kubernetes</span>
+          <span class="bubble">FastAPI</span>
+          <span class="bubble">Terraform</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Featured GitHub Projects</h2>
+    <p class="section-subtitle">
+    </p>
+
+    <div class="projects-grid">
+      <div class="project-card featured">
+        <div class="project-text">
+          <div class="project-tag">Healthcare • Agentic GenAI</div>
+          <h3>Agentic Prior Auth & Medical Coding</h3>
+          <p class="project-tagline">Agentic workflows • RAG • Clinical reasoning</p>
+          <p>
+            An agentic healthcare GenAI platform that automates prior authorization and medical coding using RAG,
+            MCP tool calls, payer policy retrieval, ICD-10/CPT suggestions, medical-necessity reasoning, and human review.
+          </p>
+          <div class="project-detail">Enterprise GenAI, payer-policy retrieval, and clinician-in-the-loop review.</div>
+          <div class="project-badges">
+            <span>RAG</span>
+            <span>LLMs</span>
+            <span>ICD-10</span>
+            <span>CPT</span>
+            <span>Policy Retrieval</span>
+            <span>MCP Calls</span>
+          </div>
+          <a href="#" target="_blank">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-text">
+          <div class="project-tag">RAG • Financial Documents</div>
+          <h3>Financial Document Explainer RAG</h3>
+          <p class="project-tagline">Document Intelligence • RAG • Local LLMs</p>
+          <p>
+            A Retrieval-Augmented Generation app that helps users understand financial documents using document parsing,
+            embeddings, ChromaDB retrieval, and local LLM responses.
+          </p>
+          <div class="project-detail">Document understanding, semantic retrieval, and concise answer generation with evidence.</div>
+          <div class="project-badges">
+            <span>Python</span>
+            <span>Streamlit</span>
+            <span>ChromaDB</span>
+            <span>Ollama</span>
+            <span>Phi-3 Mini</span>
+            <span>Semantic Search</span>
+          </div>
+          <a href="https://github.com/ravigurram4444/financial-document-explainer-rag" target="_blank">View Repository →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-text">
+          <div class="project-tag">Finance AI • Full Stack RAG</div>
+          <h3>Trustworthy Finance RAG</h3>
+          <p class="project-tagline">Financial Research • RAG • Full-Stack AI</p>
+          <p>
+            A full-stack finance RAG system that retrieves financial news, processes content, performs vector search,
+            and returns structured answers with sentiment, confidence, and source links.
+          </p>
+          <div class="project-detail">Hybrid finance RAG with answer confidence, source tracking, and market analysis support.</div>
+          <div class="project-badges">
+            <span>React</span>
+            <span>FastAPI</span>
+            <span>ChromaDB</span>
+            <span>Ollama</span>
+            <span>Qwen</span>
+            <span>Hybrid Search</span>
+          </div>
+          <a href="https://github.com/ravigurram4444/trustworthy-finance-rag" target="_blank">View Repository →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="experience">
+  <div class="container">
+
+    <h2 class="section-title">Professional Experience</h2>
+
+    <p class="section-subtitle">
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-content">
+          <h3>Senior Generative AI Engineer</h3>
+         <h4>
+             Charles Schwab Corporation
+            <span class="exp-date">| Dec 2024 – Present</span>
+         </h4>
+          <p>
+             Delivered enterprise GenAI application using RAG, LangGraph, GPT models, vector search, and AI agents.          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-content">
+          <h3>Senior Data AI Engineer</h3>
+          <h4>
+             Johnson & Johnson
+             <span class="exp-date">| Oct 2022 – Nov 2024</span>
+          </h4>
+          <p>
+             Delivered AI-driven clinical decision support solutions using ClinicalBERT, RAG, Neo4j, and healthcare data platforms.          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-content">
+          <h3>AI Engineer</h3>
+          <h4>
+             JPMorgan Chase
+             <span class="exp-date">| Mar 2021 – Sep 2022</span>
+          </h4>
+          <p>
+             Delivered AI-driven customer insights and portfolio analytics solutions using FinBERT, NLP, predictive ML, and GCP.          </p>
+        </div>
+      </div>
+<!--
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-content">
+          <h3>NLP Engineer</h3>
+          <h4>Publix</h4>
+          <span class="timeline-date">Aug 2019 – Feb 2021</span>
+          <p>
+            Built NLP-powered retail analytics platforms using sentiment analysis, semantic search, topic modeling, transformer models, and AWS cloud services.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+
+        <div class="timeline-content">
+          <h3>Data Engineer</h3>
+          <h4>Aricent Technologies</h4>
+          <span class="timeline-date">Sep 2016 – Apr 2019</span>
+          <p>
+            Developed large-scale telecom streaming analytics platforms using Kafka, Spark Streaming, ETL pipelines, predictive analytics, and distributed data processing.
+          </p>
+        </div>
+      </div>
+    -->
+    </div>
+
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="container">
+
+    <h2 class="section-title">Let's Connect</h2>
+
+    <div class="contact-grid">
+
+     <a href="mailto:ravi.gurram135@gmail.com" class="contact-card">
+       <i class="fas fa-envelope"></i>
+      <p>ravi.gurram135@gmail.com</p>
+    </a>
+
+      <a href="tel:+12602652160" class="contact-card">
+       <i class="fas fa-phone"></i>
+       <p class="contact-link">
+        +1 (260) 265-2160
+     </p>
+</a>
+
+      <a href="https://www.linkedin.com/in/gurram-ravi-kumar"
+   target="_blank"
+   class="contact-card">
+
+    <i class="fab fa-linkedin"></i>
+
+    <p class="contact-link">
+        LinkedIn Profile
+    </p>
+
+</a>
+
+      <a href="https://github.com/ravigurram4444"
+   target="_blank"
+   class="contact-card">
+
+    <i class="fab fa-github"></i>
+
+    <p class="contact-link">
+        github.com/ravigurram4444
+    </p>
+
+</a>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <h3>Ravikumar Gurram</h3>
+    <p>Senior Generative AI Engineer | Agentic AI | RAG | Data Engineering</p>
+    <p class="footer-copy">© 2026 Ravikumar Gurram. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</main>
+
+<script>
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+class Particle {
+  constructor(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 1;
+    this.speedX = Math.random() * 1 - 0.5;
+    this.speedY = Math.random() * 1 - 0.5;
+  }
+
+  update(){
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+  }
+
+  draw(){
+    ctx.fillStyle = "#7c5cff";
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function initParticles(){
+  particles = [];
+  for(let i = 0; i < 90; i++){
+    particles.push(new Particle());
+  }
+}
+
+function connectParticles(){
+  for(let a = 0; a < particles.length; a++){
+    for(let b = a; b < particles.length; b++){
+      let dx = particles[a].x - particles[b].x;
+      let dy = particles[a].y - particles[b].y;
+      let distance = Math.sqrt(dx * dx + dy * dy);
+
+      if(distance < 140){
+        ctx.strokeStyle = "rgba(124,92,255,0.22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(particles[a].x,particles[a].y);
+        ctx.lineTo(particles[b].x,particles[b].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(particle => {
+    particle.update();
+    particle.draw();
+  });
+
+  connectParticles();
+  requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  initParticles();
+});
+
+initParticles();
+animateParticles();
+
+
+</script>
+
+<!-- Navigation click animations and section highlight -->
+<script>
+const pageInner = document.querySelector('.page-inner');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+navLinks.forEach(link=>{
+  link.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const targetId = link.getAttribute('href').replace('#','');
+    const target = document.getElementById(targetId);
+
+    link.classList.add('nav-click');
+    pageInner.classList.add('page-transition');
+
+    setTimeout(()=>{
+      if(target){
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+      setTimeout(()=>{
+        link.classList.remove('nav-click');
+        pageInner.classList.remove('page-transition');
+        if(target){
+          target.classList.add('section-highlight');
+          setTimeout(()=>target.classList.remove('section-highlight'),420);
+        }
+      }, 520);
+    }, 90);
+  });
+});
+</script>
+
+<style>
+/* nav click visual */
+.nav-click{transform:translateY(-2px) scale(0.96); box-shadow:0 14px 32px rgba(124,92,255,0.16);}
+
+/* section highlight when navigating */
+.section-highlight{animation:sectionSlide .48s ease both}
+@keyframes sectionSlide{
+  0%{transform:translateX(32px) scale(0.98); opacity:0}
+  60%{transform:translateX(-8px) scale(1.01); opacity:1}
+  100%{transform:translateX(0) scale(1); opacity:1}
+}
+
+.page-inner{
+  transition:transform .42s cubic-bezier(.22,.61,.36,1), opacity .42s ease, filter .42s ease, box-shadow .42s ease;
+  will-change:transform, opacity, filter;
+}
+.page-inner.page-transition{
+  transform:perspective(1200px) translateY(22px) rotateX(2deg) scale(0.976);
+  opacity:0.48;
+  filter:blur(1.2px);
+  box-shadow:inset 0 0 0 1000px rgba(15,23,42,0.14);
+}
+
+/* subtle hover for tech bubbles and project tech-stack */
+.tech-stack span:hover{transform:translateY(-8px) scale(1.04); box-shadow:0 14px 34px rgba(55,208,255,0.18); background:rgba(53,208,255,.12)}
+</style>
+
+</body>
+</html>
