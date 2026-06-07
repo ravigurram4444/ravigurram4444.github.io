@@ -143,6 +143,7 @@ header{
     min-height:85vh;
     display:flex;
     align-items:flex-start;
+    padding-bottom:0;
 }
 
 .hero-grid{
@@ -175,6 +176,10 @@ header{
 .hero-name{
   display:block;
   color:var(--secondary);
+}
+
+.hero-greeting{
+  color:#ffffff;
 }
 
 .hero-sub{
@@ -310,7 +315,7 @@ section{
 .skills-block h3{
   margin:0;
   font-size:18px;
-  text-align:left;
+  text-align:center;
 }
 
 .block-sub{
@@ -325,7 +330,7 @@ section{
   display:flex;
   gap:10px;
   flex-wrap:wrap;
-  justify-content:flex-start;
+  justify-content:center;
   align-items:center;
 }
 
@@ -660,6 +665,7 @@ footer p{
   font-size:14px;
 }
 
+/*
 .role-showcase{
   background:rgba(17,24,39,.88);
   border:1px solid var(--border);
@@ -668,7 +674,7 @@ footer p{
   box-shadow:0 20px 60px rgba(0,0,0,.38);
   margin-top:18px;
 }
-
+*/
 .role-selector{
   display:flex;
   gap:10px;
@@ -866,6 +872,10 @@ section{
     font-size:60px;
 }
 
+ .hero h1{
+    font-size:60px;
+}
+
 .hero p{
     font-size:18px;
 }
@@ -908,14 +918,12 @@ section{
       <span class="hero-badge">Senior Generative AI Engineer</span>
 
       <h1>
-        <span class="hero-name">Hi, I'm Ravikumar Gurram.</span>
+        <span class="hero-name"><span class="hero-greeting">Hi, I'm</span> Ravikumar Gurram.</span>
         <span class="hero-sub">I design production-ready GenAI systems, scalable data platforms, and Python automation.</span>
       </h1>
 
       <p>
-         Senior Generative AI Engineer with nearly 10 years of experience delivering
-         production-ready generative AI, data integration, and scalable Python platforms
-         across finance, healthcare, retail, and telecom.
+         I turn complex enterprise data into intelligent AI applications using GenAI, RAG, agents, data pipelines, and Python-powered automation.
       </p>
 
       <!--
@@ -931,20 +939,20 @@ section{
 
 <div class="role-selector">
 
-  <div class="role-card">
-    <i class="fa-solid fa-brain"></i>
-    <span>Generative AI Engineer</span>
-  </div>
+ <div class="role-card" data-role="genai">
+        <i class="fa-solid fa-brain"></i>
+        <span>Generative AI Engineer</span>
+    </div>
 
-  <div class="role-card">
-    <i class="fa-solid fa-database"></i>
-    <span>Data Engineer</span>
-  </div>
+    <div class="role-card" data-role="data">
+        <i class="fa-solid fa-database"></i>
+        <span>Data Engineer</span>
+    </div>
 
-  <div class="role-card">
-    <i class="fa-brands fa-python"></i>
-    <span>Python Developer</span>
-  </div>
+    <div class="role-card" data-role="python">
+        <i class="fa-brands fa-python"></i>
+        <span>Python Developer</span>
+    </div>
 
 </div>
 
@@ -977,42 +985,54 @@ section{
 
     <div class="skills-grid">
       <div class="skills-block">
-        <h3>Gen AI, RAG & Vector Search</h3>
-        <p class="block-sub">LLMs, agentic workflows, retrieval, and embeddings.</p>
+        <h3>AI / GenAI</h3>
         <div class="skill-bubbles">
-          <span class="bubble">GPT-4</span>
-          <span class="bubble">Prompting</span>
-          <span class="bubble">Fine-tuning</span>
+          <span class="bubble">LLMs</span>
           <span class="bubble">RAG</span>
-          <span class="bubble">FAISS</span>
-          <span class="bubble">ChromaDB</span>
+          <span class="bubble">LangChain</span>
+          <span class="bubble">LangGraph</span>
           <span class="bubble">Agentic AI</span>
+          <span class="bubble">Prompt Engineering</span>
+          <span class="bubble">AI Governance</span>
+          <span class="bubble">Prompt Injection Defense</span>
+          <span class="bubble">OpenAI</span>
+          <span class="bubble">Azure OpenAI</span>
         </div>
       </div>
 
       <div class="skills-block">
-        <h3>Data Engineering & Python</h3>
-        <p class="block-sub">ETL, streaming, data platforms, and Python tooling.</p>
+        <h3>Backend / APIs</h3>
         <div class="skill-bubbles">
           <span class="bubble">Python</span>
-          <span class="bubble">SQL</span>
-          <span class="bubble">PySpark</span>
-          <span class="bubble">Kafka</span>
-          <span class="bubble">Data Pipelines</span>
-          <span class="bubble">Testing</span>
+          <span class="bubble">FastAPI</span>
+          <span class="bubble">Flask</span>
+          <span class="bubble">REST APIs</span>
+          <span class="bubble">Microservices</span>
+          <span class="bubble">SQLAlchemy</span>
+          <span class="bubble">Auth.js</span>
+          <span class="bubble">Next.js</span>
+          <span class="bubble">React</span>
+          <span class="bubble">TypeScript</span>
+          <span class="bubble">Docker</span>
+          <span class="bubble">GitHub Actions</span>
         </div>
       </div>
 
       <div class="skills-block">
-        <h3>Cloud & Backend</h3>
-        <p class="block-sub">Cloud AI, microservices, MLOps, and containerization.</p>
+        <h3>Data / Cloud</h3>
         <div class="skill-bubbles">
+          <span class="bubble">SQL</span>
+          <span class="bubble">PostgreSQL</span>
+          <span class="bubble">Redis</span>
+          <span class="bubble">PySpark</span>
+          <span class="bubble">Kafka</span>
+          <span class="bubble">Airflow</span>
+          <span class="bubble">Snowflake</span>
           <span class="bubble">AWS</span>
+          <span class="bubble">Azure</span>
           <span class="bubble">GCP</span>
-          <span class="bubble">Docker</span>
           <span class="bubble">Kubernetes</span>
-          <span class="bubble">FastAPI</span>
-          <span class="bubble">Terraform</span>
+          <span class="bubble">MLflow</span>
         </div>
       </div>
     </div>
