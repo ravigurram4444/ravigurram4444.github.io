@@ -493,6 +493,8 @@ section{
   font-size:34px;
   text-align:left;
   margin-bottom:12px;
+  text-align:center;
+
 }
 
 #projects .section-subtitle{
@@ -676,9 +678,11 @@ footer p{
 }
 */
 .role-selector{
-  display:flex;
-  gap:10px;
-  margin-bottom:18px;
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    margin-top:30px;
+    flex-wrap:wrap;
 }
 
 .role-card{
@@ -694,15 +698,24 @@ footer p{
   background:rgba(255,255,255,.04);
   border:1px solid var(--border);
   cursor:pointer;
-  transition:.3s;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, text-shadow .22s ease, border-color .22s ease;
   font-weight:700;
+  transform:scale(0);
+  animation:pop .36s cubic-bezier(.2,.9,.2,1) both;
 }
+
+.role-card:nth-child(1){animation-delay:0.05s}
+.role-card:nth-child(2){animation-delay:0.12s}
+.role-card:nth-child(3){animation-delay:0.19s}
 
 .role-card:hover,
 .role-card.active{
-  border-color:var(--primary);
-  background:rgba(124,92,255,.18);
-  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.8);
+  background:rgba(124,92,255,.24);
+  transform:translateY(-6px) scale(1.08);
+  box-shadow:0 0 28px rgba(255,255,255,0.5), 0 0 60px rgba(124,92,255,0.35);
+  color:#ffffff;
+  text-shadow:0 0 12px rgba(255,255,255,0.4);
 }
 
 .role-card i{
@@ -758,17 +771,17 @@ footer p{
 }
 
 #experience .section-title{
-  font-size:42px !important;
-  text-align:left !important;
-  margin-bottom:18px !important;
+    font-size:42px !important;
+    text-align:center !important;
+    margin-bottom:18px !important;
 }
 
 #experience .section-subtitle{
-  text-align:left !important;
-  max-width:1000px !important;
-  margin:0 0 28px 0 !important;
-  font-size:18px !important;
-  line-height:1.5 !important;
+    text-align:center !important;
+    max-width:1000px !important;
+    margin:0 auto 28px auto !important;
+    font-size:18px !important;
+    line-height:1.5 !important;
 }
 
 #experience .timeline{
@@ -804,6 +817,8 @@ section{
   line-height:1.1 !important;
   text-align:left !important;
   margin-bottom:18px !important;
+  text-align:center;
+
 }
 
 #experience .section-subtitle{
@@ -940,17 +955,17 @@ section{
 <div class="role-selector">
 
  <div class="role-card" data-role="genai">
-        <i class="fa-solid fa-brain"></i>
+        <!-- <i class="fa-solid fa-brain"></i>  -->
         <span>Generative AI Engineer</span>
     </div>
 
     <div class="role-card" data-role="data">
-        <i class="fa-solid fa-database"></i>
+        <!-- <i class="fa-solid fa-database"></i> -->
         <span>Data Engineer</span>
     </div>
 
     <div class="role-card" data-role="python">
-        <i class="fa-brands fa-python"></i>
+        <!-- <i class="fa-brands fa-python"></i> -->
         <span>Python Developer</span>
     </div>
 
@@ -969,8 +984,10 @@ section{
     <h2 class="section-title">About Me</h2>
 
     <div class="about-box">
-      <p>I am a Senior Generative AI/ML, Data Engineer and Python Developer with around 10 years of experience designing and deploying end-to-end scalable AI, ML, and data platforms across finance, healthcare, retail, and telecom domains. I specialize in Large Language Models, Retrieval-Augmented Generation, Agentic AI workflows, vector search, MLOps, LLMOps, FastAPI microservices, and cloud-native AI systems across AWS, Azure, and GCP.</p>
+      <p>I am a Senior Generative AI/ML Engineer focused on designing and deploying enterprise AI solutions, scalable data platforms, and cloud-native applications across financial services, healthcare, retail, and telecom domains. I help organizations leverage AI, data, and automation technologies to accelerate innovation, improve operational efficiency, and drive business value.
+      </p>
       
+      <p>My expertise includes Generative AI, Agentic AI, Retrieval-Augmented Generation (RAG), Machine Learning, Data Engineering, Python development, and cloud platforms. I specialize in building production-ready systems that transform complex business challenges into intelligent, scalable, and impactful solutions.</p>
       <p>My focus is on translating complex business requirements into production-ready AI solutions that drive measurable impact. I architect end-to-end systems, mentor engineering teams, and bridge the gap between research innovations and real-world deployment challenges.</p>
     </div>
 
@@ -1041,7 +1058,7 @@ section{
 
 <section id="projects">
   <div class="container">
-    <h2 class="section-title">Featured GitHub Projects</h2>
+    <h2 class="section-title">Featured Projects</h2>
     <p class="section-subtitle">
     </p>
 
@@ -1049,42 +1066,48 @@ section{
       <div class="project-card featured">
         <div class="project-text">
           <div class="project-tag">Healthcare • Agentic GenAI</div>
-          <h3>Agentic Prior Auth & Medical Coding</h3>
-          <p class="project-tagline">Agentic workflows • RAG • Clinical reasoning</p>
+          <h3>Agentic Healthcare Automation Platform</h3>
+          <!-- <p class="project-tagline">Agentic workflows • RAG • Clinical reasoning</p> -->
           <p>
-            An agentic healthcare GenAI platform that automates prior authorization and medical coding using RAG,
-            MCP tool calls, payer policy retrieval, ICD-10/CPT suggestions, medical-necessity reasoning, and human review.
+           Built an AI-powered healthcare automation platform that streamlines prior authorization and medical coding workflows using Agentic AI, RAG, and clinical knowledge retrieval, enabling faster decision-making, improved accuracy, and reduced manual effort.
           </p>
-          <div class="project-detail">Enterprise GenAI, payer-policy retrieval, and clinician-in-the-loop review.</div>
+          <!-- <div class="project-detail">Enterprise GenAI, payer-policy retrieval, and clinician-in-the-loop review.</div> -->
           <div class="project-badges">
+            <span>Python</span>
+            <span>FastAPI</span>
+            <span>ChromaDB</span>
+            <span>LangGraph</span>
+            <span>Qwen</span>
+            <span>Ollama</span>
             <span>RAG</span>
-            <span>LLMs</span>
-            <span>ICD-10</span>
-            <span>CPT</span>
-            <span>Policy Retrieval</span>
-            <span>MCP Calls</span>
+            <span>MCP Tools</span>
+
+ 
           </div>
-          <a href="#" target="_blank">View Project →</a>
-        </div>
+          <a href="https://github.com/ravigurram4444/agentic-healthcare-prior-auth-assistant"
+             class="project-link"
+             target="_blank">
+             View Repository →
+          </a>        </div>
       </div>
 
       <div class="project-card">
         <div class="project-text">
-          <div class="project-tag">RAG • Financial Documents</div>
-          <h3>Financial Document Explainer RAG</h3>
-          <p class="project-tagline">Document Intelligence • RAG • Local LLMs</p>
+          <div class="project-tag">Finance • Document Intelligence • RAG</div>
+          <h3>Financial Intelligence RAG Platform</h3>
+          <!-- <p class="project-tagline">Document Intelligence • RAG • Local LLMs</p> -->
           <p>
-            A Retrieval-Augmented Generation app that helps users understand financial documents using document parsing,
-            embeddings, ChromaDB retrieval, and local LLM responses.
-          </p>
-          <div class="project-detail">Document understanding, semantic retrieval, and concise answer generation with evidence.</div>
+            Built a financial intelligence platform using RAG and AI-powered document understanding to deliver accurate insights, semantic search, and evidence-based responses from complex financial content, enabling faster research, informed decision-making, and enhanced knowledge discovery.          </p>
+          <!-- <div class="project-detail">Document understanding, semantic retrieval, and concise answer generation with evidence.</div> -->
           <div class="project-badges">
             <span>Python</span>
             <span>Streamlit</span>
             <span>ChromaDB</span>
             <span>Ollama</span>
             <span>Phi-3 Mini</span>
+            <span>RAG</span>
             <span>Semantic Search</span>
+            <span>Document Parsing</span>
           </div>
           <a href="https://github.com/ravigurram4444/financial-document-explainer-rag" target="_blank">View Repository →</a>
         </div>
@@ -1094,19 +1117,20 @@ section{
         <div class="project-text">
           <div class="project-tag">Finance AI • Full Stack RAG</div>
           <h3>Trustworthy Finance RAG</h3>
-          <p class="project-tagline">Financial Research • RAG • Full-Stack AI</p>
+          <!-- <p class="project-tagline">Financial Research • RAG • Full-Stack AI</p> -->
           <p>
-            A full-stack finance RAG system that retrieves financial news, processes content, performs vector search,
-            and returns structured answers with sentiment, confidence, and source links.
+            Developed an enterprise-grade financial intelligence platform using RAG, vector search, and AI-powered analytics to deliver trustworthy insights, source-backed responses, and advanced market research capabilities, helping users accelerate financial analysis, risk assessment, and data-driven decision-making.
           </p>
-          <div class="project-detail">Hybrid finance RAG with answer confidence, source tracking, and market analysis support.</div>
+          <!-- <div class="project-detail">Hybrid finance RAG with answer confidence, source tracking, and market analysis support.</div> -->
           <div class="project-badges">
             <span>React</span>
             <span>FastAPI</span>
             <span>ChromaDB</span>
             <span>Ollama</span>
             <span>Qwen</span>
+            <span>RAG</span>
             <span>Hybrid Search</span>
+            <span>Sentiment Analysis</span>
           </div>
           <a href="https://github.com/ravigurram4444/trustworthy-finance-rag" target="_blank">View Repository →</a>
         </div>
